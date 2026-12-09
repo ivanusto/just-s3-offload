@@ -2,9 +2,9 @@
 Contributors: ivanusto
 Tags: amazon s3, s3, offload, media library, cdn
 Requires at least: 6.0
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.4.2
+Stable tag: 1.4.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -46,6 +46,9 @@ No. The plugin implements a minimal S3 REST client in pure PHP with no external 
 Either enable public access via bucket policy, or check the "Set Public ACL" option in the plugin settings to apply a `public-read` ACL to every uploaded file.
 
 == Changelog ==
+
+= 1.4.3 =
+* Tested with WordPress 7.2. No code changes. WordPress 7.2 sends uploads from the Media Library grid, Add New Media File and the media modal through the REST sideload and finalize calls in supporting browsers; 1.4.2 already offloads before those responses are built, so they carry the S3 or custom domain URL.
 
 = 1.4.2 =
 * Fixed: images uploaded in the block editor were written into the post content with their local URL. Offloading has been queued until the end of the request since 1.4.0, but the REST upload response - `source_url` and every sub-size `source_url` - was built before the queue ran, so it still pointed at `/wp-content/uploads`, and nothing rewrote that URL afterwards. With "Delete Local Files" enabled those images 404ed. The attachment is now offloaded before the response is built, on every attachments route that returns a single attachment: upload, edit, post-process, and the WordPress 7.1 sideload and finalize calls. Each file is still uploaded once.
