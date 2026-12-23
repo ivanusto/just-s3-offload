@@ -177,6 +177,8 @@ class Just_WP_S3_CLI {
 
 				$main_file = get_post_meta( $attachment_id, '_wp_attached_file', true );
 				if ( empty( $main_file ) ) {
+					WP_CLI::warning( sprintf( 'Missing _wp_attached_file for ID %d.', $attachment_id ) );
+					$failed_count++;
 					continue;
 				}
 
@@ -242,7 +244,12 @@ class Just_WP_S3_CLI {
 			$this->flush_runtime_cache();
 		}
 
-		WP_CLI::success( sprintf( 'Sync file uploads completed. Success: %d, Failed: %d, Skipped: %d', $success_count, $failed_count, $skipped_count ) );
+		$summary = sprintf( 'Sync file uploads completed. Success: %d, Failed: %d, Skipped: %d', $success_count, $failed_count, $skipped_count );
+		if ( $failed_count > 0 ) {
+			WP_CLI::error( $summary );
+		}
+
+		WP_CLI::success( $summary );
 	}
 
 	/**
